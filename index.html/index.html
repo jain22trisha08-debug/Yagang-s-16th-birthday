@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 16th Birthday Meri Jaan💞💞</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  color:#f5f5f5;
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,215,160,0.18), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(180,140,255,0.18), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(100,180,255,0.15), transparent 45%),
+    linear-gradient(135deg, #050505, #0f0f1a, #06060a);
+}
+
+/* STARS */
+.stars{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 50% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 30%, #fff, transparent);
+  animation: drift 25s linear infinite;
+  opacity:0.6;
+  z-index:-2;
+}
+@keyframes drift{
+  from{transform:translateY(0)}
+  to{transform:translateY(-200px)}
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:rgba(255,180,200,0.6);
+  font-size:18px;
+  animation: floatUp 10s linear infinite;
+  z-index:-1;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:0}
+  to{transform:translateY(-110vh);opacity:1}
+}
+
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+}
+
+header h1{
+  font-family:'Broadway',serif;
+  font-size:3.2rem;
+}
+
+header h2{
+  color:#e0c8a8;
+  margin:10px 0 25px;
+}
+
+.countdown{
+  color:#ffd9b0;
+}
+
+/* GLOWING QUOTE */
+.soft-quote{
+  margin-top:18px;
+  font-size:16px;
+  color:#e8d6c0;
+  letter-spacing:1px;
+  opacity:0.85;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 6px rgba(255,215,160,0.2)}
+  to{text-shadow:0 0 14px rgba(255,215,160,0.6)}
+}
+
+section{padding:80px 10%}
+
+.box{
+  background:rgba(255,255,255,0.05);
+  border-radius:18px;
+  padding:40px;
+  margin-bottom:60px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 40px rgba(255,200,150,0.1);
+}
+
+h3{
+  font-family:'Freestyle',serif;
+  color:#f0c9a0;
+  margin-bottom:20px;
+  font-size:2rem;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+.gallery img{
+  width:100%;
+  border-radius:16px;
+  cursor:pointer;
+  transition:0.4s ease;
+}
+.gallery img:hover{
+  transform:scale(1.06);
+  box-shadow:0 0 25px rgba(255,215,160,0.3);
+}
+
+/* FULLSCREEN IMAGE */
+#viewer{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+#viewer img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:20px;
+}
+
+button{
+  background:transparent;
+  border:1px solid #f0c9a0;
+  color:#f0c9a0;
+  padding:10px 22px;
+  border-radius:30px;
+  cursor:pointer;
+}
+button:hover{
+  background:#f0c9a0;
+  color:#000;
+}
+
+audio{display:none}
+
+footer{
+  text-align:center;
+  padding:40px;
+  color:#d2bda8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+  <h1 id="title">Happy 16th Birthday Future Husband💞💞</h1>
+  <h2>8 February 2026 🤍</h2>
+  <div class="countdown" id="countdown"></div>
+
+<!-- GLOWING QUOTE -->
+  <p class="soft-quote">
+    Forever didn’t feel scary… until it felt like you 🤍
+  </p>
+</header>
+
+<section>
+
+<div class="box">
+<h3>For You</h3>
+<p>
+Happy Birthday my love, this is a reminder you are loved and never alone no matter what i am always by your side.
+<br><br>
+I love youu mere cutuu 💞💞💞💞
+</p>
+</div>
+
+<!-- MUSIC PLAY BOX -->
+<div class="box" style="text-align:center">
+  <p style="font-size:16px;color:#e6d3b8;letter-spacing:0.6px;margin-bottom:18px;">
+    Tap here… and feel my heartbeat for you 🤍
+  </p>
+
+  <button onclick="playMusic()" style="
+    background:linear-gradient(135deg,#f0c9a0,#ffd9b0);
+    color:#000;
+    border:none;
+    padding:12px 30px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(255,215,160,0.4);
+  ">
+    ▶ Play Music
+ </button>
+
+  <p id="musicText" style="margin-top:12px;color:#d8c2a8;font-size:14px;"></p>
+</div>
+
+<div class="box">
+<h3>Memories</h3>
+<div class="gallery">
+<img src="photo1.jpg" onclick="openImg(this.src)">
+<img src="photo2.jpg" onclick="openImg(this.src)">
+<img src="photo3.jpg" onclick="openImg(this.src)">
+<img src="photo4.jpg" onclick="openImg(this.src)">
+<img src="photo5.jpg" onclick="openImg(this.src)">
+<img src="photo6.jpg" onclick="openImg(this.src)">
+<img src="photo7.jpg" onclick="openImg(this.src)">
+<img src="photo8.jpg" onclick="openImg(this.src)">
+<img src="photo9.jpg" onclick="openImg(this.src)">
+<img src="photo10.jpg" onclick="openImg(this.src)">
+<img src="photo11.jpg" onclick="openImg(this.src)">
+<img src="photo12.jpg" onclick="openImg(this.src)">
+</div>
+</div>
+
+<div class="box">
+<h3>Our Timeline</h3>
+<div class="timeline">
+<div>✨ 04 Aug: You gave me those friendship Bands</div>
+<div>✨ 05 Aug: You pranked me with fake girlfriend snaps</div>
+<div>✨ 08 Aug: I finally confessed💞💞</div>
+<div>✨ 11 Aug: WE STARTED DATING💞💞</div>
+<div>✨ 22 Aug: My birthday we held hands for first time</div>
+<div>✨ 26 Sept: I kissed you on your cheeks for first time🫣🫣</div>
+<div>✨ 07 Nov: I gave you my hair tie</div>
+<div>✨ 16 Jan: You kissed me on lips for first time🫣🫣</div>
+<div>✨ 22 Jan: WE KISSED🫣🫣</div>
+<div>✨ and between all this we fought, we fixed, WE STAYED, because WE PROMISED FOREVER💞💞</div>
+</div>
+</div>
+
+<div class="box">
+<h3>Secret Message</h3>
+<button onclick="revealNote()">Tap gently 🤍</button>
+<p id="note" style="display:none;margin-top:20px;">
+Happy 16th birthday my love 💖🎂✨ I don’t even know where to start because everything about you means so much to me 🥺💞 You make my world brighter 🌍💫 and my heart calmer 🤍 just by being you. With you, I feel safe, understood, and truly happy 💕🫶 Thank you for being my best friend, my comfort, my smile on hard days, and my favorite person always 😌💗 I’m so grateful to have you in my life, and I hope this year brings you endless happiness, success, laughter, and all the love you deserve 🌟🎉💝 Always remember how special you are to me today and every single day 💌💖
+
+</p>
+</div>
+
+<div class="box">
+<h3>Protected Message</h3>
+<input type="password" id="pass" placeholder="Password">
+<button onclick="checkPass()">Unlock</button>
+<p id="secret" style="display:none;margin-top:15px;">
+Happyy 16th birthday hubbyyy 😚😚😚😚😚😚😚🥳🥳🥳🥳🥳🥳🎂🎂🎂🎂🎂🎂🎂🎂
+Merko toh samajh hi nhi aa rha kaise bataun matlab kaise apni feelings share kerun through words kyunki meri feelings share kerne ke liye toh words bhi kam padh jaayenge but still abhi toh words se kaam chalana padega baad me school me dekhenge 🫣🫣🫣🫣🫣🫣🫣🫣🫣🫣🫣🫣🫣 . yaar mujhe pata hi nhi chala kab humaari voh late night conversations, jokes, 3 AM overthinking waali chats me mere liye tu itna special ho har moment me. Tu iss hadd tak important ho chuka hai ki ab toh tere bina life incomplete lagti hai 💖💖💖💖💖. Loving you genuinely feels itna effortless jaise ye mera hi ek part ho 😚😚😚😚😚😚. Kuchh toh hai tere baare me jo itna safe feel hota hai in a way jo explain bhi nhi kiya jaa sakta. Tu merko itna special feel kerata hai itna loved itna understood ki life genuinely feels happy 🤗🤗🤗🤗🤗🤗🤗. Tere saath mujhe pretend nhi kerna padta tere saamne i can be the one jaisi bhi mai hun. teri soch jaise tu sochta hai decisions leta hai ye sb tujhe special banate hai. Ik tujhe apne birthday ki excitement nhi hoti and all and reason idk but tere 16th birthday par i want you to know ki tu bhout special hai bhout important hai 😚😚😚😚😚😚😚😚😚 bhout dheere se chupke se tu meri life ka kab itna important part ban gya merko toh pata bhi nhi chala aur iss reason se nhi ki tu banna chahta tha but teri care tere pyaar ne teri kindness ne apne aap hi tujhe itna special bana diya 🤭🤭🤭🤭🤭🤭🤭. Tere hone se ek simple sa moment bhi itna special ho jata hai kya batun. Your presence is more than enoughh 💕💕💕💕💕💕. No matter mera din kitna bhi bura jaa rha ho but tujhse baat kerke sab theek ho jaata hai. Aajkal toh tu merko meri family ka hi part lagne laga hai. Happy birthday to the boy jo merko sabse achhe se jaanta mere baare me voh tak jaanta ahi jo merko khud ko tak nhi pata tha but uske saath reh ker pata chala. Tere saath reh ker yagang maine dubara life jeena seekha hai, dubara hasna seekha. Merko ye realise hua ki mujhe bhi koi pyaar ker sakta hai 💕💕💕💕💕💕💕.. Merko sirf tu as my boyfriend ya as my bestfriend nhi pasand but as a person jaisa tu hai mujhe voh bhi pasand hai jaise tu baat kerta hai jaise tu sochta hai jaisa tu hai real me vaisa. I really lovee youu 💞💞💞💞💞💞💞.  I am genuinely proud of you jaisa tu hai and i hope tu bhi ho. Yaar tu itna important hai pata nhi kaise mai koi bhi cheez dekhun har jagah koi na koi aisi baat hoti hai jo mujhe teri yaad dila deta hai. Its like tu kahin nhi ho ker bhi mujhe har jagah mil jaata hai.  Jab tu apne aap ko doubt kerta hai chahe looks ho ya kuchh merko itna gussa chaadhta hai i mean mai sochti hun ki bhaii koi bataye iss ladke ko ki ye kitna handsome hai kitna achha hai har way me. Tujhe dekh ker na merko ye gaana yaad aata hai 
+"Dekha hazaaro dafa aapko fir bekarari kaisi hai🪞🪞🪞🪞,
+sambhaale sambhalta nhi ye dil💖💖💖💖,
+kuchh aap me baat aisi hai😚😚😚😚"
+Tujhe realise na ho but tu mere liye sab kuchh hai mera boyfriend , mera bestfriend, the only person jis par merko blind trust hai, mera comfort, mera safe place, mera sab kuchh. All i want is to be with you forever, kyunki pehle jab tu nhi tha tab bhi mai life jee hi rhi thi but ab jab mujhe pata hai ki tere saath kitni beautiful hai toh ab mujhe tujhse kabhi dur nhi hona 💘💘💘💘
+In the end i hope aaj tere birthday par tujhe realise ho ki teri kya importance hai meri life me, tu kitna value rakhta hai, tu kitna loved hai, and sabse important mera hai 💗💗💗💗💗💗💗
+
+I REALLY REALLY LOVEE YOUU YAGANGG 🫀🌎️🫀🌎️🫀🌎️🫀
+
+(Ps: Happy 6 months to the day we confessed 🤭🤭🤭🤭)
+
+</section>
+
+<footer>
+Made with love and care 💞 | Sweet 16
+</footer>
+
+<div id="viewer" onclick="this.style.display='none'">
+  <img id="viewerImg">
+</div>
+
+<script>
+/* FLOATING HEARTS */
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(8+Math.random()*6)+"s";
+  document.body.appendChild(h);
+}
+
+/* COUNTDOWN */
+const birthday=new Date("2026-02-08T00:00:00").getTime();
+const countdown=document.getElementById("countdown");
+
+setInterval(()=>{
+  const now=new Date().getTime();
+  const d=birthday-now;
+
+  if(d<=0){
+    countdown.innerHTML="🎉 Today is your day 🎉";
+    return;
+  }
+
+  countdown.innerHTML=
+    Math.floor(d/(1000*60*60*24))+" days "+
+    Math.floor((d/(1000*60*60))%24)+" hrs "+
+    Math.floor((d/60000)%60)+" min "+
+    Math.floor((d/1000)%60)+" sec";
+},1000);
+
+/* MUSIC */
+function playMusic(){
+  const music=document.getElementById("bgMusic");
+  music.play();
+  document.getElementById("musicText").innerText="🎶 Playing… just for you 🤍";
+}
+
+/* SECRET NOTE */
+function revealNote(){
+  document.getElementById("note").style.display="block";
+}
+
+/* PASSWORD */
+function checkPass(){
+  if(document.getElementById("pass").value==="YT@110825"){
+    document.getElementById("secret").style.display="block";
+  }
+}
+
+/* IMAGE VIEWER */
+function openImg(src){
+  document.getElementById("viewerImg").src=src;
+  document.getElementById("viewer").style.display="flex";
+}
+</script>
+
+</body>
+</html>
